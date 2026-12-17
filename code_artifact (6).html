@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>印心精進手札 · 每日禪修紀錄</title>
+    <!-- 加入主畫面名稱與專屬圖示（深竹青底＋暖檀金蓮花） -->
+    <meta name="apple-mobile-web-app-title" content="印心手札">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232C4A3E'/%3E%3Cg transform='translate(90,98)' fill='none' stroke='%23B89768' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 28 C-18 -2, -18 -28, 0 -52 C18 -28, 18 -2, 0 28 Z'/%3E%3Cpath d='M0 28 C-34 8, -46 -14, -40 -36 C-20 -22, -8 -2, 0 28 Z'/%3E%3Cpath d='M0 28 C34 8, 46 -14, 40 -36 C20 -22, 8 -2, 0 28 Z'/%3E%3Cpath d='M0 28 C-48 20, -64 2, -60 -18 C-38 -10, -18 8, 0 28 Z'/%3E%3Cpath d='M0 28 C48 20, 64 2, 60 -18 C38 -10, 18 8, 0 28 Z'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- iOS 專用 PNG 圖示（由下方腳本自動生成填入，確保 iPhone / iPad 正確顯示） -->
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
+    <script>
+        // 即時將深竹青底＋暖檀金蓮花繪製為 PNG Data URL，解決 iOS Safari 不支援 SVG apple-touch-icon 的問題
+        (function () {
+            try {
+                var c = document.createElement('canvas');
+                c.width = 180;
+                c.height = 180;
+                var ctx = c.getContext('2d');
+                // 深竹青底色
+                ctx.fillStyle = '#2C4A3E';
+                ctx.fillRect(0, 0, 180, 180);
+                // 暖檀金蓮花
+                ctx.save();
+                ctx.translate(90, 98);
+                ctx.strokeStyle = '#B89768';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                var petals = [
+                    'M0 28 C-18 -2, -18 -28, 0 -52 C18 -28, 18 -2, 0 28 Z',
+                    'M0 28 C-34 8, -46 -14, -40 -36 C-20 -22, -8 -2, 0 28 Z',
+                    'M0 28 C34 8, 46 -14, 40 -36 C20 -22, 8 -2, 0 28 Z',
+                    'M0 28 C-48 20, -64 2, -60 -18 C-38 -10, -18 8, 0 28 Z',
+                    'M0 28 C48 20, 64 2, 60 -18 C38 -10, 18 8, 0 28 Z'
+                ];
+                petals.forEach(function (d) {
+                    ctx.stroke(new Path2D(d));
+                });
+                ctx.restore();
+                var pngUrl = c.toDataURL('image/png');
+                var link = document.getElementById('apple-touch-icon-link');
+                if (link) link.setAttribute('href', pngUrl);
+            } catch (e) {
+                console.error('Icon render error:', e);
+            }
+        })();
+    </script>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: 思源宋體與思源黑體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zen: {
+                            bg: '#F9F7F2',       // 米白宣紙色
+                            card: '#FFFFFF',     // 純淨卡片白
+                            surface: '#F2EFE9',  // 柔和次級背景
+                            primary: '#2C4A3E',  // 深竹青/墨綠
+                            primaryHover: '#1F362D',
+                            accent: '#B89768',   // 暖金/檀木色
+                            accentLight: '#F4EFE6',
+                            text: '#333333',     // 柔和深灰
+                            muted: '#6E726E',    // 苔蘚灰文字
+                            border: '#E5E0D5',   // 宣紙邊框色
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F7F2;
+            color: #333333;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif-zen {
+            font-family: 'Noto Serif TC', serif;
+        }
+        /* 自訂捲軸，保持雅緻 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC0;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B89768;
+        }
+        /* 漸入動畫 */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-zen-accent/20 selection:text-zen-primary relative overflow-x-hidden">
+
+    <!-- 背景極簡水墨竹葉與清蓮線條點綴（固定於畫面邊角，低透明度不干擾閱讀） -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
+        <!-- 右上角竹影 -->
+        <svg class="absolute -top-6 -right-8 w-64 sm:w-80 h-auto text-zen-primary opacity-[0.045]" viewBox="0 0 300 320" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M240 0 C235 80, 228 160, 222 260" />
+            <path d="M236 55 C215 48, 195 35, 178 22" />
+            <path d="M232 135 C208 125, 185 112, 165 95" />
+            <path d="M227 205 C205 198, 188 188, 172 175" />
+            <path d="M272 0 C268 70, 265 140, 260 220" stroke-width="1.5" />
+            <!-- 竹葉 -->
+            <path d="M178 22 C160 15, 145 18, 132 28 C148 30, 165 28, 178 22 Z" fill="currentColor" />
+            <path d="M198 38 C178 36, 162 44, 150 56 C168 54, 185 48, 198 38 Z" fill="currentColor" />
+            <path d="M165 95 C144 90, 126 96, 112 108 C130 109, 149 104, 165 95 Z" fill="currentColor" />
+            <path d="M188 114 C166 115, 148 124, 136 138 C155 135, 174 126, 188 114 Z" fill="currentColor" />
+            <path d="M172 175 C154 172, 138 178, 126 190 C142 190, 158 184, 172 175 Z" fill="currentColor" />
+        </svg>
+
+        <!-- 左下角清蓮與水波 -->
+        <svg class="absolute -bottom-8 -left-10 w-64 sm:w-80 h-auto text-zen-primary opacity-[0.04]" viewBox="0 0 320 280" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <!-- 蓮花瓣 -->
+            <path d="M110 190 C95 155, 95 125, 110 100 C125 125, 125 155, 110 190 Z" />
+            <path d="M110 190 C78 165, 65 138, 72 112 C92 128, 104 155, 110 190 Z" />
+            <path d="M110 190 C142 165, 155 138, 148 112 C128 128, 116 155, 110 190 Z" />
+            <path d="M110 190 C62 178, 42 158, 44 134 C68 142, 92 164, 110 190 Z" />
+            <path d="M110 190 C158 178, 178 158, 176 134 C152 142, 128 164, 110 190 Z" />
+            <!-- 荷葉與水波 -->
+            <path d="M35 215 Q110 202 185 215" />
+            <path d="M20 232 Q125 222 230 232" stroke-width="1.2" />
+            <path d="M55 248 Q135 242 215 248" stroke-width="1" />
+        </svg>
+    </div>
+
+    <!-- 頂部導覽與狀態列 -->
+    <header class="sticky top-0 z-30 bg-zen-bg/95 backdrop-blur-md border-b border-zen-border shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <!-- 第一層：標題、自動儲存提示、備份還原 -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-zen-primary text-zen-bg flex items-center justify-center shadow-sm">
+                        <i data-lucide="lotus" class="w-5 h-5 text-zen-accent"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif-zen text-lg sm:text-xl font-bold text-zen-primary tracking-wide">印心精進手札</h1>
+                        <p class="text-[11px] text-zen-muted hidden sm:block">每日一念清淨 · 觀心覺照 · 精進不懈</p>
+                    </div>
+                </div>
+
+                <!-- 統計徽章與操作按鈕 -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- 自動儲存狀態 -->
+                    <div id="save-status" class="flex items-center gap-1 text-xs text-zen-muted opacity-80 transition">
+                        <i data-lucide="cloud-check" class="w-3.5 h-3.5 text-zen-primary"></i>
+                        <span id="save-status-text">已自動儲存</span>
+                    </div>
+
+                    <!-- 連續精進天數 -->
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zen-accentLight border border-zen-accent/30 text-xs font-medium text-zen-primary" title="連續禪定打卡天數">
+                        <i data-lucide="flame" class="w-3.5 h-3.5 text-zen-accent"></i>
+                        <span>連續 <strong id="stat-streak" class="font-bold">0</strong> 天</span>
+                    </div>
+
+                    <!-- 本月累計分鐘 -->
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zen-surface border border-zen-border text-xs font-medium text-zen-primary" title="本月累計禪定時間">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-zen-primary"></i>
+                        <span>本月 <strong id="stat-month-mins" class="font-bold">0</strong> 分</span>
+                    </div>
+
+                    <!-- 備份與還原 -->
+                    <div class="flex items-center gap-1.5 border-l border-zen-border pl-2">
+                        <button type="button" onclick="exportData()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-zen-surface text-zen-primary border border-zen-border text-xs font-medium transition" title="下載 JSON 備份檔案">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">匯出備份</span>
+                        </button>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-zen-surface text-zen-primary border border-zen-border text-xs font-medium transition cursor-pointer" title="從 JSON 備份檔案還原">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">匯入還原</span>
+                            <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二層：外部精進捷徑列 -->
+            <div class="mt-2.5 pt-2.5 border-t border-zen-border/60 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-medium text-zen-muted flex items-center gap-1 mr-1">
+                    <i data-lucide="compass" class="w-3.5 h-3.5 text-zen-accent"></i>精進捷徑：
+                </span>
+                <div id="quick-links-container" class="flex flex-wrap items-center gap-2">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 第三層：主導覽分頁 -->
+            <nav class="mt-2 -mb-3 flex items-center gap-6">
+                <button type="button" onclick="switchTab('daily')" id="tab-daily" class="pb-2.5 border-b-2 border-zen-primary text-zen-primary font-bold text-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>今日功課</span>
+                </button>
+                <button type="button" onclick="switchTab('weekly')" id="tab-weekly" class="pb-2.5 border-b-2 border-transparent text-zen-muted hover:text-zen-primary text-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    <span>每週心得</span>
+                </button>
+                <button type="button" onclick="switchTab('history')" id="tab-history" class="pb-2.5 border-b-2 border-transparent text-zen-muted hover:text-zen-primary text-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>歷史回顧</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- 悟覺妙天禪師法語靜思橫幅（雅緻宣紙金框設計，融入極簡竹葉水印） -->
+        <div class="relative overflow-hidden mb-5 bg-gradient-to-r from-zen-accentLight/80 via-white to-zen-accentLight/60 rounded-2xl px-5 py-3.5 border border-zen-accent/35 shadow-2xs flex items-center justify-between gap-4">
+            <!-- 卡片右側微淡竹葉裝飾 -->
+            <svg class="absolute right-20 -bottom-3 w-28 h-28 text-zen-primary opacity-[0.06] pointer-events-none" viewBox="0 0 120 120" fill="currentColor">
+                <path d="M95 10 C80 35, 70 60, 65 95" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M84 32 C65 25, 48 28, 35 38 C52 40, 69 38, 84 32 Z"/>
+                <path d="M76 58 C56 54, 40 60, 28 72 C46 72, 63 67, 76 58 Z"/>
+                <path d="M90 48 C102 42, 112 44, 118 52 C108 54, 98 52, 90 48 Z"/>
+            </svg>
+            <div class="relative z-10 flex items-start sm:items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-white border border-zen-accent/40 flex items-center justify-center shrink-0 shadow-2xs mt-0.5 sm:mt-0">
+                    <i data-lucide="quote" class="w-4 h-4 text-zen-accent"></i>
+                </div>
+                <div>
+                    <p id="daily-dharma-quote-text" class="font-serif-zen text-sm sm:text-base text-zen-primary font-medium leading-relaxed"></p>
+                    <p id="daily-dharma-quote-source" class="text-[11px] text-zen-muted mt-0.5">—— 悟覺妙天禪師 法語</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openQuotesModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-zen-surface/80 hover:bg-zen-border/60 text-zen-muted hover:text-zen-primary text-xs font-medium transition" title="新增或管理師父法語庫">
+                    <i data-lucide="book-plus" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">法語庫</span>
+                </button>
+                <button type="button" onclick="nextDharmaQuote()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-zen-primary hover:text-white text-zen-primary border border-zen-border text-xs font-medium transition shadow-2xs" title="恭閱下一則法語">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                    <span class="hidden sm:inline">換一則</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             視圖一：今日功課 (Daily Practice View)
+             ========================================== -->
+        <section id="view-daily" class="fade-in space-y-5">
+            <!-- 日期切換與打卡狀態列 -->
+            <div class="bg-zen-card rounded-2xl p-4 border border-zen-border shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="changeDate(-1)" class="p-2 rounded-xl bg-zen-surface hover:bg-zen-border/70 text-zen-primary transition" title="前一天">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zen-bg border border-zen-border">
+                        <i data-lucide="calendar" class="w-4 h-4 text-zen-accent"></i>
+                        <input type="date" id="current-date-picker" onchange="onDatePick(this.value)" class="bg-transparent font-serif-zen font-bold text-zen-primary text-sm sm:text-base focus:outline-none">
+                        <span id="date-weekday-display" class="text-xs text-zen-muted font-medium"></span>
+                    </div>
+                    <button type="button" onclick="changeDate(1)" class="p-2 rounded-xl bg-zen-surface hover:bg-zen-border/70 text-zen-primary transition" title="後一天">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="goToday()" id="btn-go-today" class="hidden px-3 py-1.5 rounded-xl text-xs font-medium bg-zen-accentLight text-zen-primary hover:bg-zen-accent/20 border border-zen-accent/30 transition">
+                        回到今天
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="daily-completion-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zen-surface text-zen-muted">
+                        尚未打卡
+                    </span>
+                </div>
+            </div>
+
+            <!-- 區塊 1：每日禪定打卡紀錄（可自由新增/刪除/折疊多次修持） -->
+            <div class="bg-zen-card rounded-2xl border border-zen-border shadow-sm overflow-hidden">
+                <div onclick="toggleSection('sec-meditation')" class="px-5 py-4 bg-zen-surface/50 border-b border-zen-border flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none hover:bg-zen-surface/80 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-zen-primary text-white flex items-center justify-center font-serif-zen text-sm">一</span>
+                        <div>
+                            <h2 class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">每日禪定打卡紀錄</h2>
+                            <p class="text-[11px] text-zen-muted hidden sm:block">「禪定，就是要讓身心靈達到清淨、智慧、圓滿的境界。」—— 悟覺妙天禪師</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3 py-1 rounded-xl bg-white border border-zen-accent/40 text-xs font-medium text-zen-primary shadow-2xs">
+                            今日累計：<strong id="meditation-total-mins-display" class="text-sm font-bold text-zen-primary">0</strong> 分鐘
+                        </div>
+                        <i data-lucide="chevron-down" id="icon-sec-meditation" class="w-5 h-5 text-zen-muted transition-transform duration-200"></i>
+                    </div>
+                </div>
+
+                <div id="sec-meditation" class="p-5 space-y-4">
+                    <!-- 多次禪定折疊列表容器 -->
+                    <div id="meditation-entries-container" class="space-y-3.5">
+                        <!-- JS 動態生成每一筆禪定折疊卡片 -->
+                    </div>
+
+                    <!-- 新增禪定紀錄按鈕 -->
+                    <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="addMeditationEntry()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zen-primary hover:bg-zen-primaryHover text-white text-xs sm:text-sm font-medium shadow-xs transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-zen-accent"></i>
+                            <span>新增一筆禪定紀錄</span>
+                        </button>
+                        <span class="text-xs text-zen-muted">每次修持可獨立記錄時段、脈輪與心得，系統自動加總今日時長</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 2：每日開示紀錄（悟覺妙天禪師） -->
+            <div class="bg-zen-card rounded-2xl border border-zen-border shadow-sm overflow-hidden">
+                <div onclick="toggleSection('sec-dharma')" class="px-5 py-4 bg-zen-surface/50 border-b border-zen-border flex items-center justify-between cursor-pointer select-none hover:bg-zen-surface/80 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-zen-primary text-white flex items-center justify-center font-serif-zen text-sm">二</span>
+                        <div>
+                            <h2 class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">每日開示紀錄 · 悟覺妙天禪師法語</h2>
+                            <p class="text-[11px] text-zen-muted hidden sm:block">「法露淨心靈，明心見自性，禪定化三根，直證佛金身。」—— 悟覺妙天禪師</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-down" id="icon-sec-dharma" class="w-5 h-5 text-zen-muted transition-transform duration-200"></i>
+                </div>
+
+                <div id="sec-dharma" class="p-5 space-y-3.5">
+                    <div>
+                        <label for="dharma-title" class="block text-xs font-medium text-zen-muted mb-1.5">開示標題 / 主題名稱</label>
+                        <input type="text" id="dharma-title" placeholder="例如：如何明心見性、清淨心與智慧力、禪修與生命昇華..." oninput="saveDailyData()"
+                               class="w-full px-3.5 py-2 rounded-xl border border-zen-border bg-zen-bg/30 text-sm font-medium text-zen-primary focus:outline-none focus:border-zen-primary focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label for="dharma-reflection" class="block text-xs font-medium text-zen-muted mb-1.5">觀看師父開示的心得與感悟（記下觸動內心的法語與日常實踐）</label>
+                        <textarea id="dharma-reflection" rows="4" placeholder="寫下今日恭聆悟覺妙天禪師開示的心得感悟，以及如何在日常生活中落實修行..." oninput="saveDailyData()"
+                                  class="w-full p-3.5 rounded-xl border border-zen-border bg-zen-bg/30 text-sm leading-relaxed focus:outline-none focus:border-zen-primary focus:bg-white transition"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 3：每日三感恩、三懺悔 -->
+            <div class="bg-zen-card rounded-2xl border border-zen-border shadow-sm overflow-hidden">
+                <div onclick="toggleSection('sec-gratitude')" class="px-5 py-4 bg-zen-surface/50 border-b border-zen-border flex items-center justify-between cursor-pointer select-none hover:bg-zen-surface/80 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-zen-primary text-white flex items-center justify-center font-serif-zen text-sm">三</span>
+                        <div>
+                            <h2 class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">每日三感恩 · 三懺悔</h2>
+                            <p class="text-[11px] text-zen-muted hidden sm:block">「感恩懺悔、與師相應、同心同行、同證佛道。」—— 悟覺妙天禪師</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-down" id="icon-sec-gratitude" class="w-5 h-5 text-zen-muted transition-transform duration-200"></i>
+                </div>
+
+                <div id="sec-gratitude" class="p-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- 左側：三感恩 (佔 5 欄) -->
+                        <div class="lg:col-span-5 p-4 rounded-xl bg-zen-accentLight/50 border border-zen-accent/25 space-y-3">
+                            <div class="flex items-center gap-2 text-zen-primary font-serif-zen font-bold text-base">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-zen-accent"></i>
+                                <span>今日三感恩（知恩、感恩、報恩）</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-zen-accent w-4">1.</span>
+                                    <input type="text" id="gratitude-1" placeholder="感恩師父慈悲教導與佛力護佑..." oninput="saveDailyData()"
+                                           class="w-full px-3 py-2 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-accent">
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-zen-accent w-4">2.</span>
+                                    <input type="text" id="gratitude-2" placeholder="感恩家人、同事或師兄姐的協助..." oninput="saveDailyData()"
+                                           class="w-full px-3 py-2 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-accent">
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-zen-accent w-4">3.</span>
+                                    <input type="text" id="gratitude-3" placeholder="感恩今日順境或逆境帶來的成長..." oninput="saveDailyData()"
+                                           class="w-full px-3 py-2 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-accent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右側：三懺悔 + 解決方法 (佔 7 欄) -->
+                        <div class="lg:col-span-7 p-4 rounded-xl bg-zen-surface/60 border border-zen-border space-y-3">
+                            <div class="flex items-center gap-2 text-zen-primary font-serif-zen font-bold text-base">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-zen-primary"></i>
+                                <span>今日三懺悔（內省覺察與解決方法）</span>
+                            </div>
+                            <div class="space-y-3">
+                                <!-- 第 1 項懺悔與解決方法 -->
+                                <div class="p-2.5 rounded-xl bg-white/80 border border-zen-border/80 space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-zen-primary w-4 shrink-0">1.</span>
+                                        <input type="text" id="repentance-1" placeholder="懺悔事項：覺察今日起心動念是否有貪嗔癡慢疑..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-primary">
+                                    </div>
+                                    <div class="flex items-center gap-2 pl-6">
+                                        <span class="text-[11px] font-medium text-zen-accent shrink-0 flex items-center gap-1">
+                                            <i data-lucide="corner-down-right" class="w-3 h-3"></i>解決方法
+                                        </span>
+                                        <input type="text" id="solution-1" placeholder="寫下具體改進與轉念的做法..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-accent/40 bg-zen-accentLight/25 text-xs sm:text-sm focus:outline-none focus:border-zen-accent focus:bg-white">
+                                    </div>
+                                </div>
+
+                                <!-- 第 2 項懺悔與解決方法 -->
+                                <div class="p-2.5 rounded-xl bg-white/80 border border-zen-border/80 space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-zen-primary w-4 shrink-0">2.</span>
+                                        <input type="text" id="repentance-2" placeholder="懺悔事項：言語或態度上是否有不夠圓融、缺乏耐心..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-primary">
+                                    </div>
+                                    <div class="flex items-center gap-2 pl-6">
+                                        <span class="text-[11px] font-medium text-zen-accent shrink-0 flex items-center gap-1">
+                                            <i data-lucide="corner-down-right" class="w-3 h-3"></i>解決方法
+                                        </span>
+                                        <input type="text" id="solution-2" placeholder="寫下具體改進與轉念的做法..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-accent/40 bg-zen-accentLight/25 text-xs sm:text-sm focus:outline-none focus:border-zen-accent focus:bg-white">
+                                    </div>
+                                </div>
+
+                                <!-- 第 3 項懺悔與解決方法 -->
+                                <div class="p-2.5 rounded-xl bg-white/80 border border-zen-border/80 space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-zen-primary w-4 shrink-0">3.</span>
+                                        <input type="text" id="repentance-3" placeholder="懺悔事項：修行精進度是否懈怠、時間管理待改進..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-border bg-white text-sm focus:outline-none focus:border-zen-primary">
+                                    </div>
+                                    <div class="flex items-center gap-2 pl-6">
+                                        <span class="text-[11px] font-medium text-zen-accent shrink-0 flex items-center gap-1">
+                                            <i data-lucide="corner-down-right" class="w-3 h-3"></i>解決方法
+                                        </span>
+                                        <input type="text" id="solution-3" placeholder="寫下具體改進與轉念的做法..." oninput="saveDailyData()"
+                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-accent/40 bg-zen-accentLight/25 text-xs sm:text-sm focus:outline-none focus:border-zen-accent focus:bg-white">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 4：每日睡眠時間紀錄 -->
+            <div class="bg-zen-card rounded-2xl border border-zen-border shadow-sm overflow-hidden">
+                <div onclick="toggleSection('sec-sleep')" class="px-5 py-4 bg-zen-surface/50 border-b border-zen-border flex items-center justify-between cursor-pointer select-none hover:bg-zen-surface/80 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-zen-primary text-white flex items-center justify-center font-serif-zen text-sm">四</span>
+                        <div>
+                            <h2 class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">每日作息與睡眠紀錄</h2>
+                            <p class="text-[11px] text-zen-muted hidden sm:block">「清淨自在，一生幸福；覺行圓滿，是諸修行。」—— 悟覺妙天禪師</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-down" id="icon-sec-sleep" class="w-5 h-5 text-zen-muted transition-transform duration-200"></i>
+                </div>
+
+                <div id="sec-sleep" class="p-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label for="sleep-bedtime" class="block text-xs font-medium text-zen-muted mb-1.5">昨日就寢時間</label>
+                            <input type="time" id="sleep-bedtime" onchange="calculateSleepAndSave()"
+                                   class="w-full px-3.5 py-2 rounded-xl border border-zen-border bg-zen-bg/30 text-sm font-medium focus:outline-none focus:border-zen-primary focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="sleep-waketime" class="block text-xs font-medium text-zen-muted mb-1.5">今日起床時間</label>
+                            <input type="time" id="sleep-waketime" onchange="calculateSleepAndSave()"
+                                   class="w-full px-3.5 py-2 rounded-xl border border-zen-border bg-zen-bg/30 text-sm font-medium focus:outline-none focus:border-zen-primary focus:bg-white">
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-zen-surface/70 border border-zen-border flex items-center justify-between">
+                            <span class="text-xs text-zen-muted">睡眠總時長</span>
+                            <span id="sleep-duration-display" class="font-serif-zen font-bold text-zen-primary text-base">-- 小時 -- 分</span>
+                        </div>
+                        <div>
+                            <label for="sleep-quality" class="block text-xs font-medium text-zen-muted mb-1.5">睡眠品質狀態</label>
+                            <select id="sleep-quality" onchange="saveDailyData()"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-zen-border bg-zen-bg/30 text-sm font-medium focus:outline-none focus:border-zen-primary focus:bg-white">
+                                <option value="">-- 請選擇品質 --</option>
+                                <option value="深沉安穩">✨ 深沉安穩（精神飽滿）</option>
+                                <option value="尚可平順">🌿 尚可平順（正常作息）</option>
+                                <option value="淺眠多夢">🍂 淺眠多夢（思慮較多）</option>
+                                <option value="睡眠不足">🌙 睡眠不足（略感疲憊）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <input type="text" id="sleep-note" placeholder="作息備註（例如：睡前有先禪定靜心、或晚睡原因...）" oninput="saveDailyData()"
+                               class="w-full px-3.5 py-2 rounded-xl border border-zen-border bg-zen-bg/20 text-xs focus:outline-none focus:border-zen-primary focus:bg-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 5：每日修行總結與隨筆心得 -->
+            <div class="bg-zen-card rounded-2xl border border-zen-border shadow-sm overflow-hidden relative">
+                <div onclick="toggleSection('sec-daily-journal')" class="px-5 py-4 bg-zen-surface/50 border-b border-zen-border flex items-center justify-between cursor-pointer select-none hover:bg-zen-surface/80 transition">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-zen-primary text-white flex items-center justify-center font-serif-zen text-sm">五</span>
+                        <div>
+                            <h2 class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">每日心得與修行隨筆</h2>
+                            <p class="text-[11px] text-zen-muted hidden sm:block">「心感恩菩提路。」—— 記錄今日行住坐臥中的覺照、生活體悟或對自己的勉勵</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-down" id="icon-sec-daily-journal" class="w-5 h-5 text-zen-muted transition-transform duration-200"></i>
+                </div>
+
+                <div id="sec-daily-journal" class="p-5 relative">
+                    <!-- 右下角淡雅盆栽枝葉線條點綴 -->
+                    <svg class="absolute right-4 bottom-3 w-20 h-20 text-zen-primary opacity-[0.06] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M50 85 C50 65, 48 45, 52 25" />
+                        <path d="M50 62 C36 56, 26 46, 22 34 C34 38, 44 48, 50 62 Z" fill="currentColor" />
+                        <path d="M50 48 C64 42, 74 32, 78 20 C66 24, 56 34, 50 48 Z" fill="currentColor" />
+                        <path d="M51 32 C42 22, 42 12, 52 6 C58 14, 56 24, 51 32 Z" fill="currentColor" />
+                        <path d="M34 85 L66 85 L61 95 L39 95 Z" />
+                    </svg>
+                    <label for="daily-journal-note" class="block text-xs font-medium text-zen-muted mb-1.5">今日心得隨筆（自由記錄今日整體修行狀態、生活中的起心動念或法喜分享）</label>
+                    <textarea id="daily-journal-note" rows="4" placeholder="寫下今天的心得點滴、待人接物時的轉念練習，或想對明日自己說的一句話..." oninput="saveDailyData()"
+                              class="relative z-10 w-full p-3.5 rounded-xl border border-zen-border bg-zen-bg/30 text-sm leading-relaxed focus:outline-none focus:border-zen-primary focus:bg-white transition"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             視圖二：每週心得紀錄 (Weekly Reflection View)
+             ========================================== -->
+        <section id="view-weekly" class="hidden fade-in space-y-6">
+            <!-- 週次選擇與該週統計摘要 -->
+            <div class="bg-zen-card rounded-2xl p-5 border border-zen-border shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-zen-border">
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeWeek(-1)" class="p-2 rounded-xl bg-zen-surface hover:bg-zen-border/70 text-zen-primary transition" title="上一週">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <div class="text-center px-2">
+                            <div id="weekly-range-title" class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary"></div>
+                            <div id="weekly-code-subtitle" class="text-xs text-zen-muted"></div>
+                        </div>
+                        <button onclick="changeWeek(1)" class="p-2 rounded-xl bg-zen-surface hover:bg-zen-border/70 text-zen-primary transition" title="下一週">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="goCurrentWeek()" class="ml-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-zen-accentLight text-zen-primary hover:bg-zen-accent/20 border border-zen-accent/30 transition">
+                            本週
+                        </button>
+                    </div>
+
+                    <!-- 該週自動統計 -->
+                    <div class="flex items-center gap-3">
+                        <div class="px-3.5 py-2 rounded-xl bg-zen-surface/80 border border-zen-border text-center">
+                            <div class="text-[11px] text-zen-muted">本週打卡天數</div>
+                            <div class="font-serif-zen font-bold text-zen-primary text-base"><span id="week-stat-days">0</span> / 7 天</div>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-zen-accentLight/70 border border-zen-accent/30 text-center">
+                            <div class="text-[11px] text-zen-muted">本週累計禪定</div>
+                            <div class="font-serif-zen font-bold text-zen-primary text-base"><span id="week-stat-mins">0</span> 分鐘</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 結構化每週省思表單 -->
+                <div class="mt-5 space-y-4">
+                    <div>
+                        <label for="weekly-highlights" class="block text-sm font-serif-zen font-bold text-zen-primary mb-1.5">
+                            一、本週修行亮點與突破
+                        </label>
+                        <textarea id="weekly-highlights" rows="3" placeholder="回顧這七天，在禪定專注力、情緒穩定度或日常行住坐臥中，有哪些進步與法喜？" oninput="saveWeeklyData()"
+                                  class="w-full p-3.5 rounded-xl border border-zen-border bg-zen-bg/30 text-sm leading-relaxed focus:outline-none focus:border-zen-primary focus:bg-white transition"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="weekly-improvements" class="block text-sm font-serif-zen font-bold text-zen-primary mb-1.5">
+                            二、習氣觀察與下週改進方向
+                        </label>
+                        <textarea id="weekly-improvements" rows="3" placeholder="從本週的三懺悔中，是否發現重複出現的習氣或盲點？下週打算如何調整？" oninput="saveWeeklyData()"
+                                  class="w-full p-3.5 rounded-xl border border-zen-border bg-zen-bg/30 text-sm leading-relaxed focus:outline-none focus:border-zen-primary focus:bg-white transition"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="weekly-motto" class="block text-sm font-serif-zen font-bold text-zen-primary mb-1.5">
+                            三、本週法語最深刻的一句話 / 總結心得
+                        </label>
+                        <textarea id="weekly-motto" rows="3" placeholder="記下這週最相應的一句師父開示，作為下週精進的座右銘..." oninput="saveWeeklyData()"
+                                  class="w-full p-3.5 rounded-xl border border-zen-border bg-zen-accentLight/30 text-sm leading-relaxed focus:outline-none focus:border-zen-accent focus:bg-white transition"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 過往每週心得存檔列表 -->
+            <div class="space-y-3">
+                <h3 class="font-serif-zen text-base font-bold text-zen-primary px-1 flex items-center gap-2">
+                    <i data-lucide="archive" class="w-4 h-4 text-zen-accent"></i>
+                    <span>已記錄的週心得存檔（點擊可切換檢視）</span>
+                </h3>
+                <div id="weekly-archive-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             視圖三：歷史回顧與方便閱覽模式 (History View)
+             ========================================== -->
+        <section id="view-history" class="hidden fade-in space-y-5">
+            <!-- 搜尋與篩選列 -->
+            <div class="bg-zen-card rounded-2xl p-4 border border-zen-border shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="relative flex-1 min-w-[220px]">
+                    <i data-lucide="search" class="w-4 h-4 text-zen-muted absolute left-3.5 top-3"></i>
+                    <input type="text" id="history-search" placeholder="搜尋開示標題、禪定心得、感恩或懺悔關鍵字..." oninput="renderHistoryList()"
+                           class="w-full pl-10 pr-4 py-2 rounded-xl border border-zen-border bg-zen-bg/40 text-sm focus:outline-none focus:border-zen-primary focus:bg-white">
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="history-month-filter" class="text-xs text-zen-muted">月份篩選：</label>
+                    <select id="history-month-filter" onchange="renderHistoryList()"
+                            class="px-3 py-2 rounded-xl border border-zen-border bg-zen-bg/40 text-sm text-zen-primary font-medium focus:outline-none focus:border-zen-primary">
+                        <option value="all">全部月份</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 歷史紀錄時間軸卡片列表 -->
+            <div id="history-timeline-list" class="space-y-4">
+                <!-- JS 動態生成 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾（附極簡竹節分隔插畫） -->
+    <footer class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-zen-muted border-t border-zen-border/60 mt-8">
+        <div class="flex justify-center mb-2 text-zen-primary/35" aria-hidden="true">
+            <svg class="w-28 h-5" viewBox="0 0 140 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <line x1="10" y1="12" x2="52" y2="12" />
+                <line x1="88" y1="12" x2="130" y2="12" />
+                <path d="M70 18 C64 11, 64 6, 70 2 C76 6, 76 11, 70 18 Z" />
+                <path d="M70 18 C59 15, 55 10, 58 6 C64 8, 68 13, 70 18 Z" />
+                <path d="M70 18 C81 15, 85 10, 82 6 C76 8, 72 13, 70 18 Z" />
+            </svg>
+        </div>
+        <p class="font-serif-zen tracking-wider text-zen-primary/80">「清淨、智慧、圓滿、圓覺」 · 每日一念清淨，日日精進不懈</p>
+        <p class="mt-1 opacity-75">所有紀錄皆安全儲存於您的瀏覽器本機空間，建議定期點擊右上角「匯出備份」保存。</p>
+    </footer>
+
+    <!-- 自訂外部連結設定 Modal -->
+    <div id="links-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-zen-card rounded-2xl max-w-md w-full p-6 border border-zen-border shadow-xl fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-zen-border">
+                <h3 class="font-serif-zen text-lg font-bold text-zen-primary">編輯外部精進捷徑連結</h3>
+                <button onclick="closeLinksModal()" class="p-1 rounded-lg text-zen-muted hover:bg-zen-surface">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zen-muted mt-2 mb-4">您可以自由修改按鈕顯示名稱與對應的網址，方便一鍵前往常用禪修資源。</p>
+            <div id="links-edit-form" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+                <!-- 由 JS 產生輸入欄位 -->
+            </div>
+            <div class="mt-6 flex items-center justify-end gap-2">
+                <button onclick="resetDefaultLinks()" class="px-3 py-2 rounded-xl text-xs text-zen-muted hover:bg-zen-surface transition mr-auto">恢復預設值</button>
+                <button onclick="closeLinksModal()" class="px-4 py-2 rounded-xl text-sm bg-zen-surface text-zen-text hover:bg-zen-border transition">取消</button>
+                <button onclick="saveCustomLinks()" class="px-4 py-2 rounded-xl text-sm bg-zen-primary text-white hover:bg-zen-primaryHover transition">儲存連結</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悟覺妙天禪師法語庫管理 Modal -->
+    <div id="quotes-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-zen-card rounded-2xl max-w-lg w-full p-6 border border-zen-border shadow-xl fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-zen-border">
+                <h3 class="font-serif-zen text-lg font-bold text-zen-primary">悟覺妙天禪師法語庫</h3>
+                <button onclick="closeQuotesModal()" class="p-1 rounded-lg text-zen-muted hover:bg-zen-surface">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zen-muted mt-2 mb-3">內建法語皆摘錄自《禪天下》公開開示；您也可以隨時新增自己聽開示記下的法語，系統會自動加入每日靜思輪播。</p>
+            
+            <!-- 新增法語表單 -->
+            <div class="p-3 rounded-xl bg-zen-accentLight/40 border border-zen-accent/30 space-y-2 mb-4">
+                <textarea id="new-quote-text" rows="2" placeholder="輸入悟覺妙天禪師開示法語內容..." class="w-full p-2.5 rounded-lg border border-zen-border bg-white text-xs sm:text-sm focus:outline-none focus:border-zen-primary"></textarea>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="new-quote-source" placeholder="出處備註（選填，例如：共修開示、禪天下期數）" class="flex-1 px-3 py-1.5 rounded-lg border border-zen-border bg-white text-xs focus:outline-none focus:border-zen-primary">
+                    <button type="button" onclick="addCustomQuote()" class="px-3.5 py-1.5 rounded-lg bg-zen-primary hover:bg-zen-primaryHover text-white text-xs font-medium transition shrink-0">加入法語庫</button>
+                </div>
+            </div>
+
+            <!-- 法語清單 -->
+            <div id="quotes-list-container" class="space-y-2 max-h-[42vh] overflow-y-auto pr-1">
+                <!-- JS 動態生成 -->
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-zen-border flex items-center justify-between">
+                <button type="button" onclick="resetDefaultQuotes()" class="px-3 py-1.5 rounded-xl text-xs text-zen-muted hover:bg-zen-surface transition">恢復預設法語庫</button>
+                <button type="button" onclick="closeQuotesModal()" class="px-4 py-1.5 rounded-xl text-sm bg-zen-primary text-white hover:bg-zen-primaryHover transition">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 訊息提示 Toast (取代 alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zen-primary text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm border border-zen-accent/40">
+            <i data-lucide="sparkles" class="w-4 h-4 text-zen-accent"></i>
+            <span id="toast-message">提示訊息</span>
+        </div>
+    </div>
+
+    <!-- JavaScript 核心邏輯 -->
+    <script>
+        // ==========================================
+        // 1. 狀態與預設資料結構
+        // ==========================================
+        const STORAGE_KEY_DAILY = 'zen_journal_daily_v1';
+        const STORAGE_KEY_WEEKLY = 'zen_journal_weekly_v1';
+        const STORAGE_KEY_LINKS = 'zen_journal_links_v1';
+        const STORAGE_KEY_QUOTES = 'zen_journal_quotes_v1';
+
+        // 動禪與禪定階層選項常數
+        const DONGCHAN_MOVES = [
+            '甩手通脈', '踢腳通脈', '天地震動', '落地生根', '頂天立地',
+            '大智若愚', '童子拜觀音', '登高健步', '天鼓雷鳴', '擊鼓雷鳴'
+        ];
+        const BREATHING_METHODS = [
+            '腹式呼吸', '名色呼吸', '定點呼吸', '胎息法', '龜息法'
+        ];
+        const CHAKRA_LIST = [
+            '禪心輪', '明心輪', '名色輪', '智慧輪', '法眼輪',
+            '二空輪', '無始輪', '無名輪', '吉祥輪', '如意輪'
+        ];
+        const CHANDING_METHODS = ['練功', '入定'];
+        const LIANGONG_ITEMS = ['神仙百歲禪', '風路', '水路', '火路', '其他'];
+
+        // 悟覺妙天禪師真實公開開示法語庫（摘錄自《禪天下》妙天禪師法語解析）
+        const DEFAULT_MASTER_QUOTES = [
+            {
+                text: '法門萬千，總不離心修行。天堂、地獄，只在一念之間。四聖六凡，但隨自己造化。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            },
+            {
+                text: '法露淨心靈，明心見自性，禪定化三根，直證佛金身。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            },
+            {
+                text: '諸法空相，自在無礙。清淨自在，一生幸福。慈悲喜捨，普度眾生。自覺覺他，自度度他。覺行圓滿，是諸修行。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            },
+            {
+                text: '大千原同體，同體本圓空，圓空空寂寂，寂寂空空空。',
+                source: '悟覺妙天禪師 傳法偈',
+                isDefault: true
+            },
+            {
+                text: '感恩懺悔、與師相應、同心同行、同證佛道。',
+                source: '悟覺妙天禪師 修行法要',
+                isDefault: true
+            },
+            {
+                text: '戒律是最根本的佛法修行。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            },
+            {
+                text: '禪宗的修行，就是修「撥雲見日，普照大地的功夫」。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            },
+            {
+                text: '心感恩菩提路。',
+                source: '悟覺妙天禪師 法語',
+                isDefault: true
+            },
+            {
+                text: '真正的印心是與本心印心，須做到絕對的清淨，方能與本心相應，與佛菩薩印心，而成為一體。',
+                source: '悟覺妙天禪師《禪天下》法語解析',
+                isDefault: true
+            }
+        ];
+        let masterQuotes = [];
+        let currentQuoteIndex = 0;
+
+        const DEFAULT_LINKS = [
+            {
+                id: 'aizen',
+                name: 'AI-Zen 禪修助手',
+                url: 'https://www.google.com/search?q=ai-zen',
+                icon: 'bot'
+            },
+            {
+                id: 'buddhaland',
+                name: '地球佛國大家庭',
+                url: 'https://www.buddhalandonearth.org/family/',
+                icon: 'sparkles'
+            },
+            {
+                id: 'zencosmos',
+                name: '禪天下',
+                url: 'https://www.zencosmos.com.tw/',
+                icon: 'globe'
+            },
+            {
+                id: 'youtube',
+                name: '悟覺妙天師父【印心佛法】頻道',
+                url: 'https://www.youtube.com/results?search_query=%E6%82%9F%E8%A6%BA%E5%A6%99%E5%A4%A9%E5%B8%AB%E7%88%B6+%E5%8D%B0%E5%BF%83%E4%BD%9B%E6%B3%95',
+                icon: 'youtube'
+            }
+        ];
+
+        let dailyRecords = {};
+        let weeklyRecords = {};
+        let customLinks = [];
+        let saveTimeout = null;
+
+        function getTodayStr() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().split('T')[0];
+        }
+
+        function formatWeekday(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const days = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+            return days[dt.getDay()];
+        }
+
+        let currentDateStr = getTodayStr();
+        let currentWeekMondayStr = getMondayOfWeek(getTodayStr());
+
+        function loadAllFromStorage() {
+            try {
+                const rawDaily = localStorage.getItem(STORAGE_KEY_DAILY);
+                if (rawDaily) dailyRecords = JSON.parse(rawDaily);
+            } catch (e) { console.error(e); }
+
+            try {
+                const rawWeekly = localStorage.getItem(STORAGE_KEY_WEEKLY);
+                if (rawWeekly) weeklyRecords = JSON.parse(rawWeekly);
+            } catch (e) { console.error(e); }
+
+            try {
+                const rawLinks = localStorage.getItem(STORAGE_KEY_LINKS);
+                if (rawLinks) {
+                    const parsedLinks = JSON.parse(rawLinks);
+                    // 若舊用戶尚未包含「地球佛國大家庭」，自動為其補上該連結
+                    if (!parsedLinks.some(l => l.id === 'buddhaland' || (l.url && l.url.includes('buddhalandonearth.org')))) {
+                        parsedLinks.splice(1, 0, DEFAULT_LINKS[1]);
+                        localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(parsedLinks));
+                    }
+                    customLinks = parsedLinks;
+                } else {
+                    customLinks = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+                }
+            } catch (e) {
+                customLinks = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+            }
+
+            try {
+                const rawQuotes = localStorage.getItem(STORAGE_KEY_QUOTES);
+                masterQuotes = rawQuotes ? JSON.parse(rawQuotes) : JSON.parse(JSON.stringify(DEFAULT_MASTER_QUOTES));
+                if (!Array.isArray(masterQuotes) || masterQuotes.length === 0) {
+                    masterQuotes = JSON.parse(JSON.stringify(DEFAULT_MASTER_QUOTES));
+                }
+            } catch (e) {
+                masterQuotes = JSON.parse(JSON.stringify(DEFAULT_MASTER_QUOTES));
+            }
+        }
+
+        function triggerSaveIndicator() {
+            const textEl = document.getElementById('save-status-text');
+            if (!textEl) return;
+            textEl.textContent = '儲存中...';
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                textEl.textContent = '已自動儲存';
+            }, 600);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            if (!box || !msgEl) return;
+            msgEl.textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function renderQuickLinks() {
+            const container = document.getElementById('quick-links-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            customLinks.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-zen-primary hover:text-white text-zen-primary border border-zen-border text-xs font-medium transition shadow-2xs';
+                a.innerHTML = `<i data-lucide="${escapeHtml(link.icon || 'external-link')}" class="w-3.5 h-3.5 text-zen-accent"></i><span>${escapeHtml(link.name)}</span><i data-lucide="arrow-up-right" class="w-3 h-3 opacity-60"></i>`;
+                container.appendChild(a);
+            });
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.onclick = openLinksModal;
+            editBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zen-surface/70 hover:bg-zen-border/60 text-zen-muted hover:text-zen-primary text-xs transition';
+            editBtn.innerHTML = `<i data-lucide="settings-2" class="w-3 h-3"></i><span>編輯連結</span>`;
+            container.appendChild(editBtn);
+            lucide.createIcons();
+        }
+
+        function openLinksModal() {
+            const form = document.getElementById('links-edit-form');
+            form.innerHTML = '';
+            customLinks.forEach((link, idx) => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl bg-zen-bg/60 border border-zen-border space-y-2';
+                row.innerHTML = `
+                    <div>
+                        <label class="block text-[11px] text-zen-muted mb-1">捷徑名稱 #${idx + 1}</label>
+                        <input type="text" id="link-name-${idx}" value="${escapeHtml(link.name)}" class="w-full px-3 py-1.5 rounded-lg border border-zen-border bg-white text-xs sm:text-sm focus:outline-none focus:border-zen-primary">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-zen-muted mb-1">網址 URL</label>
+                        <input type="url" id="link-url-${idx}" value="${escapeHtml(link.url)}" class="w-full px-3 py-1.5 rounded-lg border border-zen-border bg-white text-xs sm:text-sm focus:outline-none focus:border-zen-primary">
+                    </div>
+                `;
+                form.appendChild(row);
+            });
+            document.getElementById('links-modal').classList.remove('hidden');
+        }
+
+        function closeLinksModal() {
+            document.getElementById('links-modal').classList.add('hidden');
+        }
+
+        function saveCustomLinks() {
+            customLinks = customLinks.map((link, idx) => {
+                const nameVal = document.getElementById(`link-name-${idx}`).value.trim();
+                const urlVal = document.getElementById(`link-url-${idx}`).value.trim();
+                return {
+                    ...link,
+                    name: nameVal || link.name,
+                    url: urlVal || link.url
+                };
+            });
+            localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(customLinks));
+            renderQuickLinks();
+            closeLinksModal();
+            showToast('精進捷徑連結已更新');
+        }
+
+        function resetDefaultLinks() {
+            customLinks = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+            localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(customLinks));
+            renderQuickLinks();
+            openLinksModal();
+            showToast('已恢復預設連結');
+        }
+
+        function switchTab(tabName) {
+            ['daily', 'weekly', 'history'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (!view || !btn) return;
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'pb-2.5 border-b-2 border-zen-primary text-zen-primary font-bold text-sm flex items-center gap-1.5 transition';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'pb-2.5 border-b-2 border-transparent text-zen-muted hover:text-zen-primary text-sm flex items-center gap-1.5 transition';
+                }
+            });
+
+            if (tabName === 'weekly') {
+                loadWeeklyDataToForm(currentWeekMondayStr);
+                renderWeeklyArchiveList();
+            } else if (tabName === 'history') {
+                populateMonthFilter();
+                renderHistoryList();
+            }
+            lucide.createIcons();
+        }
+
+        function toggleSection(secId) {
+            const sec = document.getElementById(secId);
+            const icon = document.getElementById(`icon-${secId}`);
+            if (!sec) return;
+            const isHidden = sec.classList.toggle('hidden');
+            if (icon) {
+                icon.style.transform = isHidden ? 'rotate(-90deg)' : 'rotate(0deg)';
+            }
+        }
+
+        function initDateUI() {
+            const picker = document.getElementById('current-date-picker');
+            if (picker) picker.value = currentDateStr;
+            updateDateDisplayMeta();
+        }
+
+        function updateDateDisplayMeta() {
+            const weekdayEl = document.getElementById('date-weekday-display');
+            const todayBtn = document.getElementById('btn-go-today');
+            if (weekdayEl) weekdayEl.textContent = formatWeekday(currentDateStr);
+            if (todayBtn) {
+                if (currentDateStr === getTodayStr()) {
+                    todayBtn.classList.add('hidden');
+                } else {
+                    todayBtn.classList.remove('hidden');
+                }
+            }
+        }
+
+        function changeDate(deltaDays) {
+            const [y, m, d] = currentDateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d + deltaDays);
+            const offset = dt.getTimezoneOffset() * 60000;
+            currentDateStr = new Date(dt.getTime() - offset).toISOString().split('T')[0];
+            document.getElementById('current-date-picker').value = currentDateStr;
+            updateDateDisplayMeta();
+            loadDailyDataToForm(currentDateStr);
+        }
+
+        function onDatePick(val) {
+            if (!val) return;
+            currentDateStr = val;
+            updateDateDisplayMeta();
+            loadDailyDataToForm(currentDateStr);
+        }
+
+        function goToday() {
+            currentDateStr = getTodayStr();
+            document.getElementById('current-date-picker').value = currentDateStr;
+            updateDateDisplayMeta();
+            loadDailyDataToForm(currentDateStr);
+        }
+
+        // ==========================================
+        // 2. 初始化與工具函式
+        // ==========================================
+        window.onload = function () {
+            loadAllFromStorage();
+            initDharmaQuote();
+            renderQuickLinks();
+            initDateUI();
+            loadDailyDataToForm(currentDateStr);
+            loadWeeklyDataToForm(currentWeekMondayStr);
+            updateTopStats();
+            lucide.createIcons();
+        };
+
+        function initDharmaQuote() {
+            const today = new Date();
+            currentQuoteIndex = (today.getFullYear() + today.getMonth() + today.getDate()) % masterQuotes.length;
+            renderDharmaQuote();
+        }
+
+        function nextDharmaQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % masterQuotes.length;
+            renderDharmaQuote();
+        }
+
+        function renderDharmaQuote() {
+            const textEl = document.getElementById('daily-dharma-quote-text');
+            const sourceEl = document.getElementById('daily-dharma-quote-source');
+            const item = masterQuotes[currentQuoteIndex] || masterQuotes[0];
+            if (textEl && item) {
+                textEl.textContent = `「${item.text}」`;
+            }
+            if (sourceEl && item) {
+                sourceEl.textContent = `—— ${item.source || '悟覺妙天禪師 法語'}`;
+            }
+        }
+
+        function openQuotesModal() {
+            renderQuotesModalList();
+            document.getElementById('quotes-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeQuotesModal() {
+            document.getElementById('quotes-modal').classList.add('hidden');
+        }
+
+        function renderQuotesModalList() {
+            const container = document.getElementById('quotes-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+            masterQuotes.forEach((q, idx) => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl bg-zen-bg/60 border border-zen-border flex items-start justify-between gap-2.5';
+                row.innerHTML = `
+                    <div class="cursor-pointer flex-1" onclick="selectQuoteFromModal(${idx})" title="點擊立即顯示此則法語">
+                        <p class="font-serif-zen text-xs sm:text-sm text-zen-primary leading-relaxed">「${escapeHtml(q.text)}」</p>
+                        <p class="text-[11px] text-zen-muted mt-1">—— ${escapeHtml(q.source || '悟覺妙天禪師 法語')}</p>
+                    </div>
+                    ${masterQuotes.length > 1 ? `
+                        <button type="button" onclick="deleteQuote(${idx})" class="p-1 rounded-lg text-zen-muted hover:text-red-600 hover:bg-red-50 transition shrink-0" title="刪除此則法語">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    ` : ''}
+                `;
+                container.appendChild(row);
+            });
+            lucide.createIcons();
+        }
+
+        function selectQuoteFromModal(idx) {
+            currentQuoteIndex = idx;
+            renderDharmaQuote();
+            closeQuotesModal();
+        }
+
+        function addCustomQuote() {
+            const textInput = document.getElementById('new-quote-text');
+            const sourceInput = document.getElementById('new-quote-source');
+            const textVal = textInput.value.trim();
+            if (!textVal) {
+                showToast('請先輸入法語內容');
+                return;
+            }
+            const sourceVal = sourceInput.value.trim() || '悟覺妙天禪師 開示法語';
+            masterQuotes.unshift({ text: textVal, source: sourceVal, isDefault: false });
+            localStorage.setItem(STORAGE_KEY_QUOTES, JSON.stringify(masterQuotes));
+            currentQuoteIndex = 0;
+            renderDharmaQuote();
+            renderQuotesModalList();
+            textInput.value = '';
+            sourceInput.value = '';
+            showToast('已加入悟覺妙天禪師法語庫');
+        }
+
+        function deleteQuote(idx) {
+            if (masterQuotes.length <= 1) return;
+            masterQuotes.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEY_QUOTES, JSON.stringify(masterQuotes));
+            if (currentQuoteIndex >= masterQuotes.length) currentQuoteIndex = 0;
+            renderDharmaQuote();
+            renderQuotesModalList();
+            showToast('已移除該則法語');
+        }
+
+        function resetDefaultQuotes() {
+            masterQuotes = JSON.parse(JSON.stringify(DEFAULT_MASTER_QUOTES));
+            localStorage.setItem(STORAGE_KEY_QUOTES, JSON.stringify(masterQuotes));
+            currentQuoteIndex = 0;
+            renderDharmaQuote();
+            renderQuotesModalList();
+            showToast('已恢復預設法語庫');
+        }
+        function getEmptyMeditationEntry() {
+            return {
+                id: 'med_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                sessionLabel: '', // 自訂修持時段，例如「晨間 06:00」、「睡前」
+                mins: '',
+                practiceTypes: [], // ['dongchan', 'chanding']
+                dongchanMoves: [],
+                breathingMethods: [],
+                chakras: [],
+                chandingMethods: [],
+                liangongItems: [],
+                liangongOther: '',
+                notes: '',
+                collapsed: false
+            };
+        }
+
+        function getEmptyDailyRecord() {
+            return {
+                meditationEntries: [getEmptyMeditationEntry()],
+                mins: '',
+                dharmaTitle: '',
+                dharmaSummary: '',
+                dharmaReflection: '',
+                gratitude: ['', '', ''],
+                repentance: ['', '', ''],
+                solutions: ['', '', ''],
+                bedtime: '',
+                waketime: '',
+                sleepQuality: '',
+                sleepNote: '',
+                dailyNote: ''
+            };
+        }
+
+        // 相容舊版單筆禪定資料格式，自動轉換為 meditationEntries 陣列
+        function normalizeDailyRecord(raw) {
+            const base = getEmptyDailyRecord();
+            if (!raw) return base;
+            const rec = Object.assign({}, base, raw);
+
+            if (!Array.isArray(raw.meditationEntries)) {
+                const legacySessionMap = { morning: '晨間', noon: '午間', evening: '晚間', bedtime: '睡前', group: '共修', other: '其他' };
+                const legacyLabel = (raw.sessions || []).map(s => legacySessionMap[s] || s).join('、');
+                const legacyNotes = [raw.meditationNotes, raw.meditationOther].filter(v => v && v.trim()).join('\n');
+                const firstEntry = getEmptyMeditationEntry();
+                firstEntry.sessionLabel = legacyLabel;
+                firstEntry.mins = raw.mins || '';
+                firstEntry.practiceTypes = raw.practiceTypes || [];
+                firstEntry.dongchanMoves = raw.dongchanMoves || [];
+                firstEntry.breathingMethods = raw.breathingMethods || [];
+                firstEntry.chakras = raw.chakras || [];
+                firstEntry.chandingMethods = raw.chandingMethods || [];
+                firstEntry.liangongItems = raw.liangongItems || [];
+                firstEntry.liangongOther = raw.liangongOther || '';
+                firstEntry.notes = legacyNotes;
+                rec.meditationEntries = [firstEntry];
+            } else if (rec.meditationEntries.length === 0) {
+                rec.meditationEntries = [getEmptyMeditationEntry()];
+            }
+            return rec;
+        }
+
+        function calculateTotalMeditationMins(entries) {
+            return (entries || []).reduce((sum, entry) => sum + (parseInt(entry.mins) || 0), 0);
+        }
+
+        function renderMeditationEntries(entries) {
+            const container = document.getElementById('meditation-entries-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            entries.forEach((entry, idx) => {
+                const minsVal = parseInt(entry.mins) || 0;
+                const pTypes = entry.practiceTypes || [];
+                const dMoves = entry.dongchanMoves || [];
+                const bMethods = entry.breathingMethods || [];
+                const chakras = entry.chakras || [];
+                const cMethods = entry.chandingMethods || [];
+                const lgItems = entry.liangongItems || [];
+
+                // 折疊時顯示的精簡摘要標籤
+                const summaryBadges = [];
+                if (entry.sessionLabel && entry.sessionLabel.trim()) {
+                    summaryBadges.push(`<span class="px-2 py-0.5 rounded-md bg-zen-accentLight text-zen-primary text-xs font-medium">${escapeHtml(entry.sessionLabel.trim())}</span>`);
+                }
+                if (minsVal > 0) {
+                    summaryBadges.push(`<span class="px-2 py-0.5 rounded-md bg-zen-primary text-white text-xs font-medium">${minsVal} 分鐘</span>`);
+                }
+                if (pTypes.includes('dongchan')) {
+                    summaryBadges.push(`<span class="px-2 py-0.5 rounded-md bg-white border border-zen-border text-zen-text text-xs">動禪${dMoves.length ? ` (${dMoves.length}招)` : ''}</span>`);
+                }
+                if (pTypes.includes('chanding')) {
+                    summaryBadges.push(`<span class="px-2 py-0.5 rounded-md bg-white border border-zen-border text-zen-text text-xs">禪定${chakras.length ? ` · ${chakras.slice(0, 2).join('、')}${chakras.length > 2 ? '…' : ''}` : ''}</span>`);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl border border-zen-border bg-zen-bg/35 overflow-hidden transition';
+
+                // 折疊卡片標題列
+                const headerHtml = `
+                    <div onclick="toggleMeditationEntryCollapse(${idx})" class="px-4 py-3 bg-zen-surface/75 hover:bg-zen-surface border-b ${entry.collapsed ? 'border-transparent' : 'border-zen-border'} flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none transition">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-zen-primary/10 text-zen-primary font-serif-zen font-bold text-xs">#${idx + 1}</span>
+                            <span class="font-serif-zen font-bold text-sm text-zen-primary">第 ${idx + 1} 次修持</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${summaryBadges.length > 0 ? summaryBadges.join('') : '<span class="text-xs text-zen-muted">（點擊展開填寫時段、脈輪與心得）</span>'}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                            ${entries.length > 1 ? `
+                                <button type="button" onclick="removeMeditationEntry(${idx})" class="p-1.5 rounded-lg text-zen-muted hover:text-red-600 hover:bg-red-50 transition" title="刪除此筆禪定紀錄">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                            <button type="button" onclick="toggleMeditationEntryCollapse(${idx})" class="p-1.5 rounded-lg text-zen-muted hover:text-zen-primary hover:bg-white/70 transition" title="${entry.collapsed ? '展開' : '折疊'}">
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" style="transform: rotate(${entry.collapsed ? '-90deg' : '0deg'})"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // 展開的內容區
+                const bodyHtml = entry.collapsed ? '' : `
+                    <div class="p-4 sm:p-5 space-y-4 bg-white/80 fade-in">
+                        <!-- 上排：自由填入修持時段（可清空/刪除） + 單次時長 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-zen-border/70">
+                            <div>
+                                <label class="block text-xs font-medium text-zen-muted mb-1.5">修持時段（可自由填入或清除）</label>
+                                <div class="relative flex items-center">
+                                    <input type="text" value="${escapeHtml(entry.sessionLabel || '')}"
+                                           placeholder="例如：晨間 06:00、午休、睡前、道場共修..."
+                                           oninput="updateMeditationEntryField(${idx}, 'sessionLabel', this.value)"
+                                           class="w-full pl-3 pr-8 py-2 rounded-xl border border-zen-border bg-white text-xs sm:text-sm text-zen-text focus:outline-none focus:border-zen-primary">
+                                    ${entry.sessionLabel ? `
+                                        <button type="button" onclick="updateMeditationEntryField(${idx}, 'sessionLabel', ''); renderCurrentEntriesOnly();"
+                                                class="absolute right-2 p-1 rounded-md text-zen-muted hover:text-zen-primary hover:bg-zen-surface transition" title="清空時段文字">
+                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                                <div class="flex flex-wrap gap-1 mt-1.5">
+                                    ${['晨間', '午間', '晚間', '睡前', '共修'].map(preset => `
+                                        <button type="button" onclick="updateMeditationEntryField(${idx}, 'sessionLabel', '${preset}'); renderCurrentEntriesOnly();"
+                                                class="px-2 py-0.5 rounded-md bg-zen-surface/70 hover:bg-zen-accentLight text-[11px] text-zen-muted hover:text-zen-primary border border-zen-border/70 transition">
+                                            +${preset}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zen-muted mb-1.5">本次修持時長（分鐘）</label>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <div class="flex items-center border border-zen-border rounded-xl bg-white overflow-hidden">
+                                        <button type="button" onclick="adjustEntryDuration(${idx}, -10)" class="px-2.5 py-1.5 text-zen-muted hover:bg-zen-surface hover:text-zen-primary transition font-bold text-sm">-10</button>
+                                        <input type="number" min="0" max="1440" placeholder="0" value="${escapeHtml(entry.mins || '')}"
+                                               oninput="updateMeditationEntryField(${idx}, 'mins', this.value)"
+                                               class="w-16 text-center py-1.5 text-zen-primary font-bold text-base focus:outline-none border-x border-zen-border/60">
+                                        <button type="button" onclick="adjustEntryDuration(${idx}, 10)" class="px-2.5 py-1.5 text-zen-muted hover:bg-zen-surface hover:text-zen-primary transition font-bold text-sm">+10</button>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${[20, 30, 45, 60].map(m => `
+                                            <button type="button" onclick="setEntryDuration(${idx}, ${m})"
+                                                    class="px-2.5 py-1.5 rounded-lg bg-zen-surface/70 border border-zen-border hover:border-zen-accent hover:bg-zen-accentLight/50 text-xs font-medium text-zen-primary transition">${m}分</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 下排兩欄：左欄修持類型與脈輪細節，右欄本次心得 -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                            <div class="lg:col-span-7 space-y-3.5">
+                                <!-- 動禪 / 禪定 切換 -->
+                                <div class="p-3.5 rounded-xl bg-zen-surface/50 border border-zen-border">
+                                    <label class="block text-xs font-bold text-zen-primary mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5 text-zen-accent"></i>
+                                        <span>本次修持類型（可複選，點選展開細項）</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <button type="button" onclick="toggleEntryArrayField(${idx}, 'practiceTypes', 'dongchan')"
+                                                class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border text-xs sm:text-sm font-bold transition ${pTypes.includes('dongchan') ? 'bg-zen-primary text-white border-zen-primary shadow-2xs' : 'bg-white text-zen-text border-zen-border hover:border-zen-primary'}">
+                                            <i data-lucide="activity" class="w-4 h-4"></i>
+                                            <span>動禪</span>
+                                        </button>
+                                        <button type="button" onclick="toggleEntryArrayField(${idx}, 'practiceTypes', 'chanding')"
+                                                class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl border text-xs sm:text-sm font-bold transition ${pTypes.includes('chanding') ? 'bg-zen-primary text-white border-zen-primary shadow-2xs' : 'bg-white text-zen-text border-zen-border hover:border-zen-primary'}">
+                                            <i data-lucide="lotus" class="w-4 h-4"></i>
+                                            <span>禪定</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 動禪展開面板 -->
+                                ${pTypes.includes('dongchan') ? `
+                                    <div class="p-3.5 rounded-xl bg-zen-accentLight/40 border border-zen-accent/35 space-y-2 fade-in">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-zen-primary flex items-center gap-1.5">
+                                                <i data-lucide="wind" class="w-3.5 h-3.5 text-zen-accent"></i>動禪招式（可複選）
+                                            </span>
+                                            <span class="text-[11px] text-zen-muted">已選 ${dMoves.length} 項</span>
+                                        </div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${DONGCHAN_MOVES.map(move => renderChipButtonHtml(idx, 'dongchanMoves', move, dMoves.includes(move))).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                <!-- 禪定展開面板 -->
+                                ${pTypes.includes('chanding') ? `
+                                    <div class="p-3.5 rounded-xl bg-zen-surface/40 border border-zen-border space-y-3.5 fade-in">
+                                        <div class="space-y-1.5">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-xs font-bold text-zen-primary flex items-center gap-1.5">
+                                                    <i data-lucide="waves" class="w-3.5 h-3.5 text-zen-accent"></i>1. 呼吸法（可複選）
+                                                </span>
+                                                <span class="text-[11px] text-zen-muted">已選 ${bMethods.length} 項</span>
+                                            </div>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${BREATHING_METHODS.map(m => renderChipButtonHtml(idx, 'breathingMethods', m, bMethods.includes(m))).join('')}
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-1.5 pt-2.5 border-t border-zen-border/60">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-xs font-bold text-zen-primary flex items-center gap-1.5">
+                                                    <i data-lucide="disc" class="w-3.5 h-3.5 text-zen-accent"></i>2. 專注脈輪（可複選）
+                                                </span>
+                                                <span class="text-[11px] text-zen-muted">已選 ${chakras.length} 項</span>
+                                            </div>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${CHAKRA_LIST.map(c => renderChipButtonHtml(idx, 'chakras', c, chakras.includes(c))).join('')}
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-1.5 pt-2.5 border-t border-zen-border/60">
+                                            <span class="text-xs font-bold text-zen-primary flex items-center gap-1.5">
+                                                <i data-lucide="compass" class="w-3.5 h-3.5 text-zen-accent"></i>3. 禪定方式（可複選）
+                                            </span>
+                                            <div class="flex flex-wrap gap-2">
+                                                ${CHANDING_METHODS.map(cm => renderChipButtonHtml(idx, 'chandingMethods', cm, cMethods.includes(cm))).join('')}
+                                            </div>
+                                        </div>
+
+                                        ${cMethods.includes('練功') ? `
+                                            <div class="p-3 rounded-xl bg-white border border-zen-accent/40 space-y-2 fade-in">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs font-bold text-zen-primary flex items-center gap-1.5">
+                                                        <i data-lucide="flame" class="w-3.5 h-3.5 text-zen-accent"></i>練功項目（可複選）
+                                                    </span>
+                                                    <span class="text-[11px] text-zen-muted">已選 ${lgItems.length} 項</span>
+                                                </div>
+                                                <div class="flex flex-wrap gap-1.5">
+                                                    ${LIANGONG_ITEMS.map(lg => renderChipButtonHtml(idx, 'liangongItems', lg, lgItems.includes(lg))).join('')}
+                                                </div>
+                                                ${lgItems.includes('其他') ? `
+                                                    <div class="pt-1.5 flex items-center gap-2">
+                                                        <span class="text-xs font-medium text-zen-primary shrink-0">其他練功：</span>
+                                                        <input type="text" value="${escapeHtml(entry.liangongOther || '')}"
+                                                               placeholder="請輸入自訂練功項目名稱..."
+                                                               oninput="updateMeditationEntryField(${idx}, 'liangongOther', this.value)"
+                                                               class="w-full px-3 py-1.5 rounded-lg border border-zen-accent/50 bg-zen-accentLight/20 text-xs sm:text-sm focus:outline-none focus:border-zen-primary focus:bg-white">
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                ` : ''}
+
+                                ${pTypes.length === 0 ? `
+                                    <div class="p-3.5 rounded-xl border border-dashed border-zen-border text-center text-xs text-zen-muted bg-zen-bg/30">
+                                        點選上方「動禪」或「禪定」，即可選擇本次專注的脈輪、呼吸法與功法。
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- 右欄：本次修持心得 -->
+                            <div class="lg:col-span-5 flex flex-col h-full">
+                                <label class="block text-xs font-bold text-zen-primary mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="pen-line" class="w-3.5 h-3.5 text-zen-accent"></i>
+                                    <span>本次禪定心得與身心覺受</span>
+                                </label>
+                                <textarea rows="9" placeholder="記錄此次修持的專注程度、脈輪能量感受、清淨度與體悟..."
+                                          oninput="updateMeditationEntryField(${idx}, 'notes', this.value)"
+                                          class="w-full flex-1 min-h-[200px] p-3 rounded-xl border border-zen-border bg-zen-bg/30 text-sm leading-relaxed focus:outline-none focus:border-zen-primary focus:bg-white transition">${escapeHtml(entry.notes || '')}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHtml + bodyHtml;
+                container.appendChild(card);
+            });
+        }
+
+        function renderChipButtonHtml(entryIdx, fieldKey, label, isSelected) {
+            const cls = isSelected
+                ? 'px-2.5 py-1 rounded-lg text-xs font-medium bg-zen-primary text-white border border-zen-primary shadow-2xs transition inline-flex items-center gap-1'
+                : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-zen-text border border-zen-border hover:border-zen-primary transition inline-flex items-center gap-1';
+            const icon = isSelected ? '<i data-lucide="check" class="w-3 h-3 text-zen-accent"></i>' : '';
+            return `<button type="button" onclick="toggleEntryArrayField(${entryIdx}, '${fieldKey}', '${escapeHtml(label)}')" class="${cls}">${icon}<span>${escapeHtml(label)}</span></button>`;
+        }
+
+        function loadDailyDataToForm(dateStr) {
+            const data = normalizeDailyRecord(dailyRecords[dateStr]);
+            dailyRecords[dateStr] = data;
+
+            // 1. 渲染多次禪定折疊列表與總時長
+            renderMeditationEntries(data.meditationEntries);
+            const totalMins = calculateTotalMeditationMins(data.meditationEntries);
+            document.getElementById('meditation-total-mins-display').textContent = totalMins;
+
+            // 2. 開示紀錄（獨立顯示開示標題與心得，並相容舊版 dharmaSummary）
+            document.getElementById('dharma-title').value = data.dharmaTitle || '';
+            const legacyDharmaBody = [];
+            if (data.dharmaSummary && data.dharmaSummary.trim()) legacyDharmaBody.push(data.dharmaSummary.trim());
+            if (data.dharmaReflection && data.dharmaReflection.trim()) legacyDharmaBody.push(data.dharmaReflection.trim());
+            document.getElementById('dharma-reflection').value = legacyDharmaBody.join('\n');
+
+            // 3. 三感恩三懺悔與解決方法
+            const g = data.gratitude || ['', '', ''];
+            const r = data.repentance || ['', '', ''];
+            const sol = data.solutions || ['', '', ''];
+            document.getElementById('gratitude-1').value = g[0] || '';
+            document.getElementById('gratitude-2').value = g[1] || '';
+            document.getElementById('gratitude-3').value = g[2] || '';
+            document.getElementById('repentance-1').value = r[0] || '';
+            document.getElementById('repentance-2').value = r[1] || '';
+            document.getElementById('repentance-3').value = r[2] || '';
+            document.getElementById('solution-1').value = sol[0] || '';
+            document.getElementById('solution-2').value = sol[1] || '';
+            document.getElementById('solution-3').value = sol[2] || '';
+
+            // 4. 睡眠紀錄
+            document.getElementById('sleep-bedtime').value = data.bedtime || '';
+            document.getElementById('sleep-waketime').value = data.waketime || '';
+            document.getElementById('sleep-quality').value = data.sleepQuality || '';
+            document.getElementById('sleep-note').value = data.sleepNote || '';
+
+            // 5. 每日心得隨筆
+            document.getElementById('daily-journal-note').value = data.dailyNote || '';
+
+            updateSleepDurationUI(data.bedtime, data.waketime);
+            updateDailyCompletionBadge(data);
+            lucide.createIcons();
+        }
+
+        function ensureCurrentRecord() {
+            dailyRecords[currentDateStr] = normalizeDailyRecord(dailyRecords[currentDateStr]);
+            return dailyRecords[currentDateStr];
+        }
+
+        function renderCurrentEntriesOnly() {
+            const rec = ensureCurrentRecord();
+            renderMeditationEntries(rec.meditationEntries);
+            const totalMins = calculateTotalMeditationMins(rec.meditationEntries);
+            document.getElementById('meditation-total-mins-display').textContent = totalMins;
+            lucide.createIcons();
+        }
+
+        function addMeditationEntry() {
+            const rec = ensureCurrentRecord();
+            // 新增時自動將前面已填寫的折疊起來，保持畫面清爽聚焦
+            rec.meditationEntries.forEach(e => { e.collapsed = true; });
+            rec.meditationEntries.push(getEmptyMeditationEntry());
+            renderCurrentEntriesOnly();
+            saveDailyData();
+            showToast('已新增一筆禪定紀錄');
+        }
+
+        function removeMeditationEntry(idx) {
+            const rec = ensureCurrentRecord();
+            if (rec.meditationEntries.length <= 1) return;
+            rec.meditationEntries.splice(idx, 1);
+            renderCurrentEntriesOnly();
+            saveDailyData();
+            showToast('已刪除此筆禪定紀錄');
+        }
+
+        function toggleMeditationEntryCollapse(idx) {
+            const rec = ensureCurrentRecord();
+            if (!rec.meditationEntries[idx]) return;
+            rec.meditationEntries[idx].collapsed = !rec.meditationEntries[idx].collapsed;
+            renderCurrentEntriesOnly();
+            saveDailyData(false); // 僅儲存狀態不跳儲存提示
+        }
+
+        function updateMeditationEntryField(idx, fieldKey, value) {
+            const rec = ensureCurrentRecord();
+            if (!rec.meditationEntries[idx]) return;
+            rec.meditationEntries[idx][fieldKey] = value;
+            if (fieldKey === 'mins') {
+                const totalMins = calculateTotalMeditationMins(rec.meditationEntries);
+                document.getElementById('meditation-total-mins-display').textContent = totalMins;
+            }
+            saveDailyData();
+        }
+
+        function toggleEntryArrayField(idx, fieldKey, value) {
+            const rec = ensureCurrentRecord();
+            const entry = rec.meditationEntries[idx];
+            if (!entry) return;
+            const arr = entry[fieldKey] || [];
+            const pos = arr.indexOf(value);
+            if (pos > -1) {
+                arr.splice(pos, 1);
+            } else {
+                arr.push(value);
+            }
+            entry[fieldKey] = arr;
+            renderCurrentEntriesOnly();
+            saveDailyData();
+        }
+
+        function adjustEntryDuration(idx, delta) {
+            const rec = ensureCurrentRecord();
+            const entry = rec.meditationEntries[idx];
+            if (!entry) return;
+            const currentVal = parseInt(entry.mins) || 0;
+            const nextVal = Math.max(0, Math.min(1440, currentVal + delta));
+            entry.mins = nextVal === 0 ? '' : String(nextVal);
+            renderCurrentEntriesOnly();
+            saveDailyData();
+        }
+
+        function setEntryDuration(idx, mins) {
+            const rec = ensureCurrentRecord();
+            const entry = rec.meditationEntries[idx];
+            if (!entry) return;
+            const currentVal = parseInt(entry.mins) || 0;
+            entry.mins = String((currentVal === mins) ? mins * 2 : mins);
+            renderCurrentEntriesOnly();
+            saveDailyData();
+        }
+
+        function calculateSleepAndSave() {
+            const bed = document.getElementById('sleep-bedtime').value;
+            const wake = document.getElementById('sleep-waketime').value;
+            updateSleepDurationUI(bed, wake);
+            saveDailyData();
+        }
+
+        function updateSleepDurationUI(bed, wake) {
+            const display = document.getElementById('sleep-duration-display');
+            if (!bed || !wake) {
+                display.textContent = '-- 小時 -- 分';
+                return;
+            }
+            const [bh, bm] = bed.split(':').map(Number);
+            const [wh, wm] = wake.split(':').map(Number);
+            let bedMins = bh * 60 + bm;
+            let wakeMins = wh * 60 + wm;
+            if (wakeMins <= bedMins) {
+                wakeMins += 24 * 60; // 跨夜計算
+            }
+            const diff = wakeMins - bedMins;
+            const hrs = Math.floor(diff / 60);
+            const mins = diff % 60;
+            display.textContent = `${hrs} 小時 ${mins} 分`;
+        }
+
+        function saveDailyData(showIndicator = true) {
+            const existing = ensureCurrentRecord();
+            const totalMins = calculateTotalMeditationMins(existing.meditationEntries);
+            const updated = {
+                meditationEntries: existing.meditationEntries,
+                mins: totalMins > 0 ? String(totalMins) : '',
+                dharmaTitle: document.getElementById('dharma-title').value,
+                dharmaSummary: '',
+                dharmaReflection: document.getElementById('dharma-reflection').value,
+                gratitude: [
+                    document.getElementById('gratitude-1').value,
+                    document.getElementById('gratitude-2').value,
+                    document.getElementById('gratitude-3').value
+                ],
+                repentance: [
+                    document.getElementById('repentance-1').value,
+                    document.getElementById('repentance-2').value,
+                    document.getElementById('repentance-3').value
+                ],
+                solutions: [
+                    document.getElementById('solution-1').value,
+                    document.getElementById('solution-2').value,
+                    document.getElementById('solution-3').value
+                ],
+                bedtime: document.getElementById('sleep-bedtime').value,
+                waketime: document.getElementById('sleep-waketime').value,
+                sleepQuality: document.getElementById('sleep-quality').value,
+                sleepNote: document.getElementById('sleep-note').value,
+                dailyNote: document.getElementById('daily-journal-note').value,
+                updatedAt: new Date().toISOString()
+            };
+
+            dailyRecords[currentDateStr] = updated;
+            localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify(dailyRecords));
+            
+            updateDailyCompletionBadge(updated);
+            updateTopStats();
+            if (showIndicator) triggerSaveIndicator();
+        }
+
+        function isDayCheckedIn(record) {
+            if (!record) return false;
+            const norm = normalizeDailyRecord(record);
+            const totalMins = calculateTotalMeditationMins(norm.meditationEntries);
+            const hasEntryContent = norm.meditationEntries.some(e =>
+                (parseInt(e.mins) || 0) > 0 ||
+                (e.sessionLabel && e.sessionLabel.trim()) ||
+                (e.practiceTypes && e.practiceTypes.length > 0) ||
+                (e.notes && e.notes.trim())
+            );
+            return totalMins > 0 || hasEntryContent;
+        }
+
+        function updateDailyCompletionBadge(data) {
+            const badge = document.getElementById('daily-completion-badge');
+            const norm = normalizeDailyRecord(data);
+            const mins = calculateTotalMeditationMins(norm.meditationEntries);
+            const activeCount = norm.meditationEntries.filter(e =>
+                (parseInt(e.mins) || 0) > 0 || (e.sessionLabel && e.sessionLabel.trim()) || (e.practiceTypes && e.practiceTypes.length > 0)
+            ).length;
+
+            if (isDayCheckedIn(norm)) {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zen-primary text-white';
+                badge.innerHTML = `<i data-lucide="check" class="w-3 h-3 text-zen-accent"></i> 已打卡 ${activeCount > 0 ? `(${activeCount}次` : '('}${mins > 0 ? ` · ${mins}分)` : ')'}`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-zen-surface text-zen-muted';
+                badge.textContent = '尚未打卡';
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 6. 統計數據計算（連續天數、本月累計）
+        // ==========================================
+        function updateTopStats() {
+            const today = getTodayStr();
+            const currentMonthPrefix = today.slice(0, 7); // YYYY-MM
+
+            // 1. 本月累計分鐘
+            let monthMins = 0;
+            Object.keys(dailyRecords).forEach(dateKey => {
+                if (dateKey.startsWith(currentMonthPrefix)) {
+                    const norm = normalizeDailyRecord(dailyRecords[dateKey]);
+                    monthMins += calculateTotalMeditationMins(norm.meditationEntries);
+                }
+            });
+            document.getElementById('stat-month-mins').textContent = monthMins;
+
+            // 2. 連續精進天數（從今天或昨天往回推算）
+            let streak = 0;
+            let checkDate = new Date();
+            const offset = checkDate.getTimezoneOffset() * 60000;
+            
+            const todayKey = new Date(checkDate.getTime() - offset).toISOString().split('T')[0];
+            if (!isDayCheckedIn(dailyRecords[todayKey])) {
+                checkDate.setDate(checkDate.getDate() - 1);
+            }
+
+            while (true) {
+                const key = new Date(checkDate.getTime() - offset).toISOString().split('T')[0];
+                if (isDayCheckedIn(dailyRecords[key])) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            document.getElementById('stat-streak').textContent = streak;
+        }
+
+        // ==========================================
+        // 7. 視圖二：每週心得紀錄
+        // ==========================================
+        function getMondayOfWeek(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            const day = dt.getDay(); // 0 is Sunday
+            const diff = dt.getDate() - day + (day === 0 ? -6 : 1);
+            const monday = new Date(dt.setDate(diff));
+            const offset = monday.getTimezoneOffset() * 60000;
+            return new Date(monday.getTime() - offset).toISOString().split('T')[0];
+        }
+
+        function getWeekDates(mondayStr) {
+            const [y, m, d] = mondayStr.split('-').map(Number);
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                const dt = new Date(y, m - 1, d + i);
+                const offset = dt.getTimezoneOffset() * 60000;
+                dates.push(new Date(dt.getTime() - offset).toISOString().split('T')[0]);
+            }
+            return dates;
+        }
+
+        function changeWeek(offsetWeeks) {
+            const [y, m, d] = currentWeekMondayStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d + (offsetWeeks * 7));
+            const offset = dt.getTimezoneOffset() * 60000;
+            currentWeekMondayStr = new Date(dt.getTime() - offset).toISOString().split('T')[0];
+            loadWeeklyDataToForm(currentWeekMondayStr);
+        }
+
+        function goCurrentWeek() {
+            currentWeekMondayStr = getMondayOfWeek(getTodayStr());
+            loadWeeklyDataToForm(currentWeekMondayStr);
+        }
+
+        function loadWeeklyDataToForm(mondayStr) {
+            const weekDates = getWeekDates(mondayStr);
+            const sundayStr = weekDates[6];
+
+            document.getElementById('weekly-range-title').textContent = `${mondayStr} 至 ${sundayStr}`;
+            document.getElementById('weekly-code-subtitle').textContent = `週一至週日 · 每週修行省思手札`;
+
+            // 統計該週打卡與分鐘
+            let checkedDays = 0;
+            let totalMins = 0;
+            weekDates.forEach(dStr => {
+                const rec = dailyRecords[dStr];
+                if (isDayCheckedIn(rec)) checkedDays++;
+                if (rec) {
+                    const norm = normalizeDailyRecord(rec);
+                    totalMins += calculateTotalMeditationMins(norm.meditationEntries);
+                }
+            });
+            document.getElementById('week-stat-days').textContent = checkedDays;
+            document.getElementById('week-stat-mins').textContent = totalMins;
+
+            // 載入週心得內容
+            const wData = weeklyRecords[mondayStr] || { highlights: '', improvements: '', motto: '' };
+            document.getElementById('weekly-highlights').value = wData.highlights || '';
+            document.getElementById('weekly-improvements').value = wData.improvements || '';
+            document.getElementById('weekly-motto').value = wData.motto || '';
+        }
+
+        function saveWeeklyData() {
+            weeklyRecords[currentWeekMondayStr] = {
+                highlights: document.getElementById('weekly-highlights').value,
+                improvements: document.getElementById('weekly-improvements').value,
+                motto: document.getElementById('weekly-motto').value,
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY_WEEKLY, JSON.stringify(weeklyRecords));
+            triggerSaveIndicator();
+            renderWeeklyArchiveList();
+        }
+
+        function renderWeeklyArchiveList() {
+            const container = document.getElementById('weekly-archive-list');
+            const keys = Object.keys(weeklyRecords).sort().reverse();
+            
+            const validKeys = keys.filter(k => {
+                const item = weeklyRecords[k];
+                return (item.highlights && item.highlights.trim()) || 
+                       (item.improvements && item.improvements.trim()) || 
+                       (item.motto && item.motto.trim());
+            });
+
+            if (validKeys.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-zen-muted bg-zen-card rounded-xl border border-zen-border">尚無已填寫的每週心得存檔，歡迎開始記錄本週的修行感悟。</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            validKeys.forEach(mondayStr => {
+                const weekDates = getWeekDates(mondayStr);
+                const sundayStr = weekDates[6];
+                const item = weeklyRecords[mondayStr];
+                const isSelected = mondayStr === currentWeekMondayStr;
+
+                const card = document.createElement('div');
+                card.onclick = () => {
+                    currentWeekMondayStr = mondayStr;
+                    loadWeeklyDataToForm(mondayStr);
+                    renderWeeklyArchiveList();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+                card.className = `p-4 rounded-xl border cursor-pointer transition ${isSelected ? 'bg-zen-accentLight/50 border-zen-accent shadow-xs' : 'bg-zen-card border-zen-border hover:border-zen-primary'}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-serif-zen font-bold text-sm text-zen-primary">${mondayStr} ~ ${sundayStr}</span>
+                        ${isSelected ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-zen-primary text-white">檢視中</span>' : ''}
+                    </div>
+                    <p class="text-xs text-zen-text line-clamp-2 leading-relaxed">
+                        ${escapeHtml(item.motto || item.highlights || item.improvements)}
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 8. 視圖三：歷史回顧總覽
+        // ==========================================
+        function populateMonthFilter() {
+            const select = document.getElementById('history-month-filter');
+            const currentVal = select.value;
+            const months = new Set();
+            Object.keys(dailyRecords).forEach(d => {
+                months.add(d.slice(0, 7));
+            });
+            const sortedMonths = Array.from(months).sort().reverse();
+            
+            select.innerHTML = '<option value="all">全部月份</option>';
+            sortedMonths.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m.replace('-', ' 年 ') + ' 月';
+                select.appendChild(opt);
+            });
+            if (sortedMonths.includes(currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('history-timeline-list');
+            const keyword = document.getElementById('history-search').value.trim().toLowerCase();
+            const monthFilter = document.getElementById('history-month-filter').value;
+
+            const allDates = Object.keys(dailyRecords).sort().reverse();
+            const filteredDates = allDates.filter(dateStr => {
+                if (monthFilter !== 'all' && !dateStr.startsWith(monthFilter)) return false;
+                const rec = normalizeDailyRecord(dailyRecords[dateStr]);
+                const hasContent = isDayCheckedIn(rec) || 
+                                   (rec.dharmaTitle && rec.dharmaTitle.trim()) ||
+                                   (rec.dharmaReflection && rec.dharmaReflection.trim()) ||
+                                   (rec.gratitude && rec.gratitude.some(x => x.trim())) ||
+                                   (rec.repentance && rec.repentance.some(x => x.trim())) ||
+                                   (rec.solutions && rec.solutions.some(x => x.trim())) ||
+                                   (rec.dailyNote && rec.dailyNote.trim()) ||
+                                   rec.sleepQuality;
+                if (!hasContent) return false;
+
+                if (!keyword) return true;
+                const entriesText = rec.meditationEntries.map(e => [
+                    e.sessionLabel,
+                    ...(e.dongchanMoves || []),
+                    ...(e.breathingMethods || []),
+                    ...(e.chakras || []),
+                    ...(e.chandingMethods || []),
+                    ...(e.liangongItems || []),
+                    e.liangongOther,
+                    e.notes
+                ].join(' ')).join(' ');
+
+                const searchableText = [
+                    dateStr,
+                    entriesText,
+                    rec.dharmaTitle,
+                    rec.dharmaSummary,
+                    rec.dharmaReflection,
+                    ...(rec.gratitude || []),
+                    ...(rec.repentance || []),
+                    ...(rec.solutions || []),
+                    rec.sleepNote,
+                    rec.dailyNote
+                ].join(' ').toLowerCase();
+
+                return searchableText.includes(keyword);
+            });
+
+            if (filteredDates.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-zen-card rounded-2xl p-10 text-center border border-zen-border">
+                        <i data-lucide="book-open-check" class="w-10 h-10 text-zen-muted/50 mx-auto mb-3"></i>
+                        <p class="font-serif-zen text-base text-zen-primary">找不到符合條件的修行紀錄</p>
+                        <p class="text-xs text-zen-muted mt-1">請嘗試調整搜尋關鍵字，或前往「今日功課」開始寫下您的第一篇手札。</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = '';
+            filteredDates.forEach(dateStr => {
+                const rec = normalizeDailyRecord(dailyRecords[dateStr]);
+                const totalMins = calculateTotalMeditationMins(rec.meditationEntries);
+                const gList = (rec.gratitude || []).filter(x => x.trim());
+                
+                const rPairs = [0, 1, 2].map(i => ({
+                    rep: (rec.repentance && rec.repentance[i]) ? rec.repentance[i].trim() : '',
+                    sol: (rec.solutions && rec.solutions[i]) ? rec.solutions[i].trim() : ''
+                })).filter(p => p.rep || p.sol);
+
+                const dharmaBodyText = [
+                    rec.dharmaSummary || '',
+                    rec.dharmaReflection || ''
+                ].filter(v => v.trim()).join('\n');
+
+                // 渲染當天每一次禪定紀錄卡片
+                const validEntries = rec.meditationEntries.filter(e =>
+                    (parseInt(e.mins) || 0) > 0 ||
+                    (e.sessionLabel && e.sessionLabel.trim()) ||
+                    (e.practiceTypes && e.practiceTypes.length > 0) ||
+                    (e.notes && e.notes.trim())
+                );
+
+                const entriesHtml = validEntries.map((e, i) => {
+                    const eMins = parseInt(e.mins) || 0;
+                    const pTypes = e.practiceTypes || [];
+                    const dMoves = e.dongchanMoves || [];
+                    const bMethods = e.breathingMethods || [];
+                    const chakras = e.chakras || [];
+                    const cMethods = e.chandingMethods || [];
+                    const lgItems = (e.liangongItems || []).map(item =>
+                        (item === '其他' && e.liangongOther && e.liangongOther.trim()) ? `其他(${e.liangongOther.trim()})` : item
+                    );
+
+                    const tags = [];
+                    if (pTypes.includes('dongchan') || dMoves.length > 0) {
+                        tags.push(`動禪：${dMoves.length > 0 ? dMoves.join('、') : '已修持'}`);
+                    }
+                    if (pTypes.includes('chanding') || bMethods.length > 0 || chakras.length > 0 || cMethods.length > 0) {
+                        const sub = [];
+                        if (bMethods.length > 0) sub.push(`呼吸法【${bMethods.join('、')}】`);
+                        if (chakras.length > 0) sub.push(`脈輪【${chakras.join('、')}】`);
+                        if (cMethods.length > 0) {
+                            let mStr = `方式【${cMethods.join('、')}】`;
+                            if (cMethods.includes('練功') && lgItems.length > 0) mStr += ` → 練功(${lgItems.join('、')})`;
+                            sub.push(mStr);
+                        }
+                        tags.push(`禪定：${sub.length > 0 ? sub.join(' ｜ ') : '已修持'}`);
+                    }
+
+                    return `
+                        <div class="p-3 rounded-xl bg-zen-bg/60 border border-zen-border/80 space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="font-bold text-zen-primary">第 ${i + 1} 次修持</span>
+                                ${e.sessionLabel ? `<span class="px-2 py-0.5 rounded-md bg-zen-accentLight text-zen-primary font-medium">${escapeHtml(e.sessionLabel)}</span>` : ''}
+                                ${eMins > 0 ? `<span class="px-2 py-0.5 rounded-md bg-zen-primary/10 text-zen-primary font-bold">${eMins} 分鐘</span>` : ''}
+                            </div>
+                            ${tags.length > 0 ? `<div class="text-xs text-zen-text leading-relaxed">${tags.map(t => `<div>• ${escapeHtml(t)}</div>`).join('')}</div>` : ''}
+                            ${e.notes && e.notes.trim() ? `<p class="text-xs sm:text-sm text-zen-text whitespace-pre-line leading-relaxed pt-1 border-t border-zen-border/50">${escapeHtml(e.notes)}</p>` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = 'bg-zen-card rounded-2xl p-5 border border-zen-border shadow-xs hover:border-zen-accent transition';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zen-border/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-serif-zen text-base sm:text-lg font-bold text-zen-primary">${dateStr}</span>
+                            <span class="text-xs text-zen-muted">${formatWeekday(dateStr)}</span>
+                            ${totalMins > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-zen-primary text-white text-xs font-medium">累計 ${totalMins} 分鐘</span>` : ''}
+                            ${validEntries.length > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-zen-surface text-zen-primary text-xs">共 ${validEntries.length} 次修持</span>` : ''}
+                        </div>
+                        <button onclick="jumpToEditDate('${dateStr}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-zen-accentLight hover:bg-zen-accent/25 text-zen-primary text-xs font-medium transition">
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> 編輯此日
+                        </button>
+                    </div>
+
+                    <div class="mt-3.5 space-y-3 text-sm">
+                        ${entriesHtml ? `<div class="space-y-2">${entriesHtml}</div>` : ''}
+
+                        ${(rec.dharmaTitle || dharmaBodyText) ? `
+                            <div class="bg-zen-accentLight/35 p-3 rounded-xl border border-zen-accent/25">
+                                <div class="text-xs font-bold text-zen-primary mb-1">
+                                    【師父開示心得】${rec.dharmaTitle && rec.dharmaTitle.trim() ? ` ${escapeHtml(rec.dharmaTitle.trim())}` : ''}
+                                </div>
+                                ${dharmaBodyText ? `<p class="text-zen-text whitespace-pre-line leading-relaxed text-xs sm:text-sm">${escapeHtml(dharmaBodyText)}</p>` : ''}
+                            </div>
+                        ` : ''}
+
+                        ${(gList.length > 0 || rPairs.length > 0) ? `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                ${gList.length > 0 ? `
+                                    <div class="p-3 rounded-xl bg-zen-surface/50 border border-zen-border/60">
+                                        <div class="font-bold text-zen-primary mb-1.5">三感恩</div>
+                                        <ul class="space-y-1 text-zen-text list-disc list-inside">
+                                            ${gList.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+                                ${rPairs.length > 0 ? `
+                                    <div class="p-3 rounded-xl bg-zen-surface/50 border border-zen-border/60">
+                                        <div class="font-bold text-zen-primary mb-1.5">三懺悔與解決方法</div>
+                                        <ul class="space-y-2 text-zen-text">
+                                            ${rPairs.map((pair, idx) => `
+                                                <li class="border-l-2 border-zen-accent pl-2">
+                                                    <div><span class="font-bold text-zen-primary">${idx + 1}. 懺悔：</span>${escapeHtml(pair.rep || '（未填寫）')}</div>
+                                                    ${pair.sol ? `<div class="text-zen-muted mt-0.5"><span class="font-medium text-zen-accent">↳ 解決方法：</span>${escapeHtml(pair.sol)}</div>` : ''}
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+
+                        ${(rec.bedtime || rec.waketime || rec.sleepQuality) ? `
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-zen-muted pt-1">
+                                <span class="inline-flex items-center gap-1"><i data-lucide="moon" class="w-3.5 h-3.5 text-zen-primary"></i> 作息：${rec.bedtime || '--:--'} 就寢 → ${rec.waketime || '--:--'} 起床</span>
+                                ${rec.sleepQuality ? `<span class="px-2 py-0.5 rounded-md bg-zen-surface text-zen-text font-medium">睡眠品質：${escapeHtml(rec.sleepQuality)}</span>` : ''}
+                                ${rec.sleepNote ? `<span>（${escapeHtml(rec.sleepNote)}）</span>` : ''}
+                            </div>
+                        ` : ''}
+
+                        ${(rec.dailyNote && rec.dailyNote.trim()) ? `
+                            <div class="p-3 rounded-xl bg-zen-surface/60 border border-zen-border/70">
+                                <div class="text-xs font-bold text-zen-primary mb-1 flex items-center gap-1">
+                                    <i data-lucide="feather" class="w-3.5 h-3.5 text-zen-accent"></i> 每日心得隨筆
+                                </div>
+                                <p class="text-zen-text whitespace-pre-line leading-relaxed text-xs sm:text-sm">${escapeHtml(rec.dailyNote)}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function jumpToEditDate(dateStr) {
+            currentDateStr = dateStr;
+            document.getElementById('current-date-picker').value = dateStr;
+            updateDateDisplayMeta();
+            loadDailyDataToForm(dateStr);
+            switchTab('daily');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 9. JSON 匯出與匯入備份
+        // ==========================================
+        function exportData() {
+            const payload = {
+                app: '印心精進手札',
+                version: 3,
+                exportedAt: new Date().toISOString(),
+                dailyRecords,
+                weeklyRecords,
+                customLinks,
+                masterQuotes
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `印心精進手札備份_${getTodayStr()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('備份檔案已成功匯出下載');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed.dailyRecords && !parsed.weeklyRecords) {
+                        showToast('檔案格式不符，請選擇正確的手札備份 JSON 檔');
+                        return;
+                    }
+                    if (parsed.dailyRecords) {
+                        dailyRecords = Object.assign({}, dailyRecords, parsed.dailyRecords);
+                        localStorage.setItem(STORAGE_KEY_DAILY, JSON.stringify(dailyRecords));
+                    }
+                    if (parsed.weeklyRecords) {
+                        weeklyRecords = Object.assign({}, weeklyRecords, parsed.weeklyRecords);
+                        localStorage.setItem(STORAGE_KEY_WEEKLY, JSON.stringify(weeklyRecords));
+                    }
+                    if (parsed.customLinks && Array.isArray(parsed.customLinks)) {
+                        customLinks = parsed.customLinks;
+                        localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(customLinks));
+                        renderQuickLinks();
+                    }
+                    if (parsed.masterQuotes && Array.isArray(parsed.masterQuotes) && parsed.masterQuotes.length > 0) {
+                        masterQuotes = parsed.masterQuotes;
+                        localStorage.setItem(STORAGE_KEY_QUOTES, JSON.stringify(masterQuotes));
+                        currentQuoteIndex = 0;
+                        renderDharmaQuote();
+                    }
+                    loadDailyDataToForm(currentDateStr);
+                    loadWeeklyDataToForm(currentWeekMondayStr);
+                    updateTopStats();
+                    renderHistoryList();
+                    showToast('備份資料已成功匯入還原');
+                } catch (err) {
+                    console.error(err);
+                    showToast('讀取備份檔案失敗，請確認檔案是否損毀');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
